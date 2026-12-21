@@ -1,17 +1,10 @@
 import type { Metadata } from 'next'
-import { Poppins } from 'next/font/google'
+import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
 import './globals.css'
 
-// Font Awesome config
-import { config } from '@fortawesome/fontawesome-svg-core'
-import '@fortawesome/fontawesome-svg-core/styles.css'
-config.autoAddCss = false
-
-const poppins = Poppins({ 
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-poppins',
-})
+const sans = Geist({ subsets: ['latin'], variable: '--font-sans' })
+const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' })
+const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-serif' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://jithinkrishna.com'),
@@ -56,21 +49,21 @@ const jsonLd = {
   worksFor: { '@type': 'Organization', name: 'Codenzic Innovations' },
   alumniOf: { '@type': 'Organization', name: 'Mykare Health' },
   email: 'jithin@codenzic.com',
-  telephone: '+919048512163',
-  address: { '@type': 'PostalAddress', addressLocality: 'Kochi', addressRegion: 'Kerala', addressCountry: 'India' },
+  telephone: '+96872406167',
+  address: { '@type': 'PostalAddress', addressLocality: 'Muscat', addressCountry: 'Oman' },
   sameAs: ['https://github.com/Jithinkrishnapu', 'https://www.linkedin.com/in/jithin-krishna-078680177/'],
   knowsAbout: ['Product Strategy', 'SaaS Development', 'Business Automation', 'System Architecture', 'Enterprise Software'],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={poppins.variable}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#07080a" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body className="antialiased noise">{children}</body>
+      <body className="grain font-sans">{children}</body>
     </html>
   )
 }
