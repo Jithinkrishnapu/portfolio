@@ -50,7 +50,7 @@ const jsonLd = {
   alumniOf: { '@type': 'Organization', name: 'Mykare Health' },
   email: 'jithin@codenzic.com',
   telephone: '+919048512163',
-  address: { '@type': 'PostalAddress', addressLocality: 'Kochi', addressRegion: 'Kerala', addressCountry: 'India' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Muscat', addressCountry: 'Oman' },
   sameAs: ['https://github.com/Jithinkrishnapu', 'https://www.linkedin.com/in/jithin-krishna-078680177/'],
   knowsAbout: ['Product Strategy', 'SaaS Development', 'Business Automation', 'System Architecture', 'Enterprise Software'],
 }

@@ -5,8 +5,10 @@ export const site = {
   companyUrl: 'https://codenzic.com',
   email: 'jithin@codenzic.com',
   phone: '+919048512163',
-  location: 'Kochi, Kerala',
-  timezone: 'Asia/Kolkata',
+  location: 'Muscat, Oman',
+  locationShort: 'Muscat, OM',
+  timezone: 'Asia/Muscat',
+  timezoneLabel: 'GST',
   url: 'https://jithinkrishna.com',
   askAiUrl: 'https://ai.jithinkrishna.com',
 }

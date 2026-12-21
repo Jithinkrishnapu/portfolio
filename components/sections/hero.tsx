@@ -96,9 +96,9 @@ function Portrait() {
       >
         <MapPin className="h-4 w-4 text-lime" />
         <div className="text-sm">
-          <p className="font-medium text-white">Kochi, IN</p>
+          <p className="font-medium text-white">{site.locationShort}</p>
           <p className="font-mono text-xs text-mist-dim">
-            <LocalTime /> IST
+            <LocalTime /> {site.timezoneLabel}
           </p>
         </div>
       </motion.div>

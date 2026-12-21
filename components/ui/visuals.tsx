@@ -38,11 +38,11 @@ export function Globe({ className }: { className?: string }) {
       markerColor: [169 / 255, 252 / 255, 3 / 255],
       glowColor: [0.12, 0.14, 0.1],
       markers: [
-        { location: [9.9312, 76.2673], size: 0.1 }, // Kochi
+        { location: [23.588, 58.3829], size: 0.1 }, // Muscat — where I am now
+        { location: [9.9312, 76.2673], size: 0.08 }, // Kochi
         { location: [25.2048, 55.2708], size: 0.07 }, // Dubai
         { location: [24.7136, 46.6753], size: 0.06 }, // Riyadh
         { location: [25.2854, 51.531], size: 0.05 }, // Doha
-        { location: [23.588, 58.3829], size: 0.05 }, // Muscat
         { location: [29.3759, 47.9774], size: 0.05 }, // Kuwait
         { location: [26.2285, 50.586], size: 0.04 }, // Manama
         { location: [12.9716, 77.5946], size: 0.05 }, // Bengaluru
