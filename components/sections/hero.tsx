@@ -55,7 +55,7 @@ function Portrait() {
         className="relative aspect-[4/5] rounded-[2rem] border border-white/10 bg-ink-800 p-2 shadow-[0_40px_100px_-30px_rgba(169,252,3,0.25)]"
       >
         <div className="relative h-full w-full overflow-hidden rounded-[1.6rem]">
-          <Image src="/avatar.jpeg" alt="Portrait of Jithin Krishna" fill priority sizes="380px" className="object-cover" />
+          <Image src="/avatar.png" alt="Portrait of Jithin Krishna" fill priority sizes="(min-width: 1024px) 380px, 90vw" className="object-cover object-[47%_20%]" />
           <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/10 to-transparent" />
           <motion.div className="pointer-events-none absolute inset-0 mix-blend-overlay" style={{ background: glare }} />
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5" style={{ transform: 'translateZ(40px)' }}>
