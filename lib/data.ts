@@ -4,7 +4,7 @@ export const site = {
   company: 'Codenzic Innovations',
   companyUrl: 'https://codenzic.com',
   email: 'jithin@codenzic.com',
-  phone: '+919048512163',
+  phone: '+96872406167',
   location: 'Muscat, Oman',
   locationShort: 'Muscat, OM',
   timezone: 'Asia/Muscat',
@@ -17,7 +17,7 @@ export const socials = [
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/jithin-krishna-078680177/', handle: 'in/jithin-krishna' },
   { name: 'GitHub', href: 'https://github.com/Jithinkrishnapu', handle: '@Jithinkrishnapu' },
   { name: 'X / Twitter', href: 'https://x.com/KrishnaJi29381', handle: '@KrishnaJi29381' },
-  { name: 'WhatsApp', href: 'https://wa.me/919048512163', handle: '+91 90485 12163' },
+  { name: 'WhatsApp', href: 'https://wa.me/96872406167', handle: '+968 7240 6167' },
 ]
 
 export const navItems = [
