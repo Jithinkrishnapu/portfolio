@@ -25,7 +25,7 @@ export function Site({ projects }: { projects: Project[] }) {
       <Preloader />
       <ScrollProgress />
       <Navbar onOpenPalette={() => setPalette(true)} snow={snow} />
-      {snow.on && <Snowfall />}
+      {snow.on && snow.season && <Snowfall key={snow.season} season={snow.season} />}
       <main className="relative overflow-x-clip">
         <Hero />
         <About />

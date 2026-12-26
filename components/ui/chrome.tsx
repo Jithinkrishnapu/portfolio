@@ -7,10 +7,11 @@
  */
 
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion'
-import { Briefcase, Command, Compass, Home, Mail, Snowflake, Sparkles, User, X, Zap } from 'lucide-react'
+import { Briefcase, Command, Compass, Home, Mail, PartyPopper, Snowflake, Sparkles, User, X, Zap } from 'lucide-react'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { navItems, site } from '@/lib/data'
 import { cn } from '@/lib/utils'
+import type { Season } from './snow'
 
 /* ------------------------------------------------------------ active section */
 export function useActiveSection(ids: string[]) {
@@ -34,7 +35,7 @@ export function useActiveSection(ids: string[]) {
 const ids = navItems.map((n) => n.id)
 
 /* -------------------------------------------------------------------- Navbar */
-export function Navbar({ onOpenPalette, snow }: { onOpenPalette: () => void; snow: { available: boolean; on: boolean; toggle: () => void } }) {
+export function Navbar({ onOpenPalette, snow }: { onOpenPalette: () => void; snow: { season: Season | null; on: boolean; toggle: () => void } }) {
   const active = useActiveSection(ids)
   const { scrollY } = useScroll()
   const [scrolled, setScrolled] = useState(false)
@@ -94,22 +95,24 @@ export function Navbar({ onOpenPalette, snow }: { onOpenPalette: () => void; sno
         </ul>
 
         <div className="flex items-center gap-2">
-          {snow.available && (
+          {snow.season && (
             <button
               onClick={snow.toggle}
-              aria-label="Snowfall"
+              data-snow={scrolled ? undefined : 'fixed'}
+              aria-label={snow.season === 'newyear' ? 'Fireworks' : 'Snowfall'}
               aria-pressed={snow.on}
-              title={snow.on ? 'Stop the snow' : 'Let it snow'}
+              title={snow.season === 'newyear' ? (snow.on ? 'Stop the fireworks' : 'Start the fireworks') : snow.on ? 'Stop the snow' : 'Let it snow'}
               className={cn(
                 'grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] transition-colors hover:border-white/20 hover:text-white',
                 snow.on ? 'text-white' : 'text-mist-dim',
               )}
             >
-              <Snowflake className="h-4 w-4" />
+              {snow.season === 'newyear' ? <PartyPopper className="h-4 w-4" /> : <Snowflake className="h-4 w-4" />}
             </button>
           )}
           <button
             onClick={onOpenPalette}
+            data-snow={scrolled ? undefined : 'fixed'}
             className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-mist-muted transition-colors hover:border-white/20 hover:text-white sm:flex"
             aria-label="Open command menu"
           >
@@ -118,6 +121,7 @@ export function Navbar({ onOpenPalette, snow }: { onOpenPalette: () => void; sno
           </button>
           <a
             href="#contact"
+            data-snow={scrolled ? undefined : 'fixed'}
             className="rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-lime"
           >
             Let&apos;s talk

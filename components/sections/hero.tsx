@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { site, stack } from '@/lib/data'
 import { BlurText, BorderBeam, GhostButton, Magnet, Marquee, RotatingWord, ShimmerButton, ShinyText } from '@/components/ui/primitives'
+import { NewYearPill } from '@/components/ui/new-year'
 import { Aurora } from '@/components/ui/visuals'
 
 function LocalTime() {
@@ -134,26 +135,30 @@ export function Hero() {
       <Aurora className="opacity-70" />
       <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: spotlight }} />
       <div aria-hidden className="absolute -top-40 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-lime/[0.06] blur-[120px]" />
+      <canvas aria-hidden data-fireworks width={0} height={0} className="pointer-events-none absolute inset-0 h-full w-full" />
 
       <motion.div style={{ y, opacity: fade }} className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-16 px-6 lg:grid-cols-[1.25fr_1fr]">
         <div>
-          <motion.a
-            href="#contact"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="group mb-8 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pl-2 pr-4 text-sm backdrop-blur transition hover:border-lime/30"
-          >
-            <span className="relative flex h-5 items-center gap-1.5 rounded-full bg-lime/10 px-2 font-mono text-[10px] uppercase tracking-wider text-lime">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-lime" />
+          <div className="mb-8 flex flex-wrap items-center gap-3">
+            <motion.a
+              href="#contact"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+              className="group inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pl-2 pr-4 text-sm backdrop-blur transition hover:border-lime/30"
+            >
+              <span className="relative flex h-5 items-center gap-1.5 rounded-full bg-lime/10 px-2 font-mono text-[10px] uppercase tracking-wider text-lime">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-lime" />
+                </span>
+                Open
               </span>
-              Open
-            </span>
-            <ShinyText>Taking on new partnerships</ShinyText>
-            <ArrowRight className="h-3.5 w-3.5 text-mist-muted transition-transform group-hover:translate-x-0.5" />
-          </motion.a>
+              <ShinyText>Taking on new partnerships</ShinyText>
+              <ArrowRight className="h-3.5 w-3.5 text-mist-muted transition-transform group-hover:translate-x-0.5" />
+            </motion.a>
+            <NewYearPill />
+          </div>
 
           <h1 className="text-balance text-[clamp(2.75rem,7vw,5.75rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-white">
             <BlurText text="Building growth" delay={0.7} />

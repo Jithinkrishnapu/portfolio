@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
 import { useState } from 'react'
+import { CurrentYear } from '@/components/ui/new-year'
 import { site, socials } from '@/lib/data'
 import { useToast } from '@/components/ui/chrome'
 import { GhostButton, Magnet, ShimmerButton, SpotlightCard } from '@/components/ui/primitives'
@@ -106,7 +107,7 @@ function Footer() {
       {/* Right padding keeps the links clear of the floating "Ask my AI" button. */}
       <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-6 text-sm text-mist-dim md:flex-row md:pr-44 min-[1440px]:pr-6">
         <p>
-          © {new Date().getFullYear()} {site.name}. Co-Founder @{' '}
+          © <CurrentYear /> {site.name}. Co-Founder @{' '}
           <a href={site.companyUrl} target="_blank" rel="noreferrer" className="text-mist hover:text-lime">
             Codenzic Innovations
           </a>
