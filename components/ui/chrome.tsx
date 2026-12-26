@@ -127,12 +127,13 @@ export function Dock() {
   const mouseX = useMotionValue(Infinity)
   return (
     <motion.div
-      initial={{ y: 80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
+      // Centred here, not with a class: framer-motion's transform overrides Tailwind's.
+      initial={{ x: '-50%', y: 80, opacity: 0 }}
+      animate={{ x: '-50%', y: 0, opacity: 1 }}
       transition={{ delay: 1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       onMouseMove={(e) => mouseX.set(e.pageX)}
       onMouseLeave={() => mouseX.set(Infinity)}
-      className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-end gap-2 rounded-2xl border border-white/10 bg-ink-900/80 px-2.5 py-2 backdrop-blur-xl md:hidden"
+      className="fixed bottom-4 left-1/2 z-50 flex items-end gap-2 rounded-2xl border border-white/10 bg-ink-900/80 px-2.5 py-2 backdrop-blur-xl md:hidden"
     >
       {dockItems.map((d) => (
         <DockIcon key={d.id} mouseX={mouseX} {...d} />
