@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { site, stack } from '@/lib/data'
 import { BlurText, BorderBeam, GhostButton, Magnet, Marquee, RotatingWord, ShimmerButton, ShinyText } from '@/components/ui/primitives'
+import { NewYearPill } from '@/components/ui/new-year'
 import { Aurora } from '@/components/ui/visuals'
 
 function LocalTime() {
@@ -38,6 +39,7 @@ function Portrait() {
     >
       <motion.div
         ref={ref}
+        data-snow
         style={{ rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' }}
         onMouseMove={(e) => {
           const r = ref.current!.getBoundingClientRect()
@@ -55,7 +57,7 @@ function Portrait() {
         className="relative aspect-[4/5] rounded-[2rem] border border-white/10 bg-ink-800 p-2 shadow-[0_40px_100px_-30px_rgba(169,252,3,0.25)]"
       >
         <div className="relative h-full w-full overflow-hidden rounded-[1.6rem]">
-          <Image src="/avatar.jpeg" alt="Portrait of Jithin Krishna" fill priority sizes="380px" className="object-cover" />
+          <Image src="/avatar.png" alt="Portrait of Jithin Krishna" fill priority sizes="(min-width: 1024px) 380px, 90vw" className="object-cover object-[47%_20%]" />
           <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/10 to-transparent" />
           <motion.div className="pointer-events-none absolute inset-0 mix-blend-overlay" style={{ background: glare }} />
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5" style={{ transform: 'translateZ(40px)' }}>
@@ -80,6 +82,7 @@ function Portrait() {
 
       {/* Floating chips */}
       <motion.div
+        data-snow
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1.3, duration: 0.6 }}
@@ -89,6 +92,7 @@ function Portrait() {
         <p className="text-sm font-medium text-white">Codenzic Innovations</p>
       </motion.div>
       <motion.div
+        data-snow
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1.5, duration: 0.6 }}
@@ -131,26 +135,30 @@ export function Hero() {
       <Aurora className="opacity-70" />
       <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: spotlight }} />
       <div aria-hidden className="absolute -top-40 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-lime/[0.06] blur-[120px]" />
+      <canvas aria-hidden data-fireworks width={0} height={0} className="pointer-events-none absolute inset-0 h-full w-full" />
 
       <motion.div style={{ y, opacity: fade }} className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-16 px-6 lg:grid-cols-[1.25fr_1fr]">
         <div>
-          <motion.a
-            href="#contact"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="group mb-8 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pl-2 pr-4 text-sm backdrop-blur transition hover:border-lime/30"
-          >
-            <span className="relative flex h-5 items-center gap-1.5 rounded-full bg-lime/10 px-2 font-mono text-[10px] uppercase tracking-wider text-lime">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-lime" />
+          <div className="mb-8 flex flex-wrap items-center gap-3">
+            <motion.a
+              href="#contact"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+              className="group inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pl-2 pr-4 text-sm backdrop-blur transition hover:border-lime/30"
+            >
+              <span className="relative flex h-5 items-center gap-1.5 rounded-full bg-lime/10 px-2 font-mono text-[10px] uppercase tracking-wider text-lime">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-lime" />
+                </span>
+                Open
               </span>
-              Open
-            </span>
-            <ShinyText>Taking on new partnerships</ShinyText>
-            <ArrowRight className="h-3.5 w-3.5 text-mist-muted transition-transform group-hover:translate-x-0.5" />
-          </motion.a>
+              <ShinyText>Taking on new partnerships</ShinyText>
+              <ArrowRight className="h-3.5 w-3.5 text-mist-muted transition-transform group-hover:translate-x-0.5" />
+            </motion.a>
+            <NewYearPill />
+          </div>
 
           <h1 className="text-balance text-[clamp(2.75rem,7vw,5.75rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-white">
             <BlurText text="Building growth" delay={0.7} />
@@ -186,12 +194,12 @@ export function Hero() {
             className="mt-10 flex flex-wrap items-center gap-3"
           >
             <Magnet>
-              <ShimmerButton href="#contact">
+              <ShimmerButton href="#contact" data-snow>
                 Partner with me
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </ShimmerButton>
             </Magnet>
-            <GhostButton href="#work">See the work</GhostButton>
+            <GhostButton href="#work" data-snow>See the work</GhostButton>
           </motion.div>
         </div>
 
