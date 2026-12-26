@@ -102,8 +102,9 @@ export function Contact() {
 
 function Footer() {
   return (
-    <footer className="relative mt-32 overflow-hidden border-t border-white/5 pb-28 pt-12 md:pb-10">
-      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-6 text-sm text-mist-dim md:flex-row">
+    <footer className="relative mt-16 border-t border-white/5 pb-36 pt-8 md:pb-8">
+      {/* Right padding keeps the links clear of the floating "Ask my AI" button. */}
+      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-6 text-sm text-mist-dim md:flex-row md:pr-44 min-[1440px]:pr-6">
         <p>
           © {new Date().getFullYear()} {site.name}. Co-Founder @{' '}
           <a href={site.companyUrl} target="_blank" rel="noreferrer" className="text-mist hover:text-lime">
@@ -117,17 +118,6 @@ function Footer() {
           <a href="#top" className="text-mist hover:text-lime">Back to top ↑</a>
         </p>
       </div>
-      {/* Giant wordmark (21st.dev footer pattern) */}
-      <motion.p
-        aria-hidden
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none mt-10 select-none text-center text-[18.5vw] font-semibold leading-[0.8] tracking-[-0.06em] text-transparent [background:linear-gradient(to_bottom,rgba(255,255,255,0.14),transparent_85%)] [-webkit-background-clip:text] [background-clip:text]"
-      >
-        Jithin
-      </motion.p>
     </footer>
   )
 }
