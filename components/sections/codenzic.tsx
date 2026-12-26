@@ -16,6 +16,7 @@ export function Codenzic() {
     <section id="codenzic" className="relative py-32">
       <div className="mx-auto max-w-6xl px-6">
         <motion.div
+          data-snow
           initial={{ opacity: 0, y: 40, scale: 0.98 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, margin: '-100px' }}

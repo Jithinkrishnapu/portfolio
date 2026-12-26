@@ -38,6 +38,7 @@ function Portrait() {
     >
       <motion.div
         ref={ref}
+        data-snow
         style={{ rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' }}
         onMouseMove={(e) => {
           const r = ref.current!.getBoundingClientRect()
@@ -80,6 +81,7 @@ function Portrait() {
 
       {/* Floating chips */}
       <motion.div
+        data-snow
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1.3, duration: 0.6 }}
@@ -89,6 +91,7 @@ function Portrait() {
         <p className="text-sm font-medium text-white">Codenzic Innovations</p>
       </motion.div>
       <motion.div
+        data-snow
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 1.5, duration: 0.6 }}
@@ -186,12 +189,12 @@ export function Hero() {
             className="mt-10 flex flex-wrap items-center gap-3"
           >
             <Magnet>
-              <ShimmerButton href="#contact">
+              <ShimmerButton href="#contact" data-snow>
                 Partner with me
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </ShimmerButton>
             </Magnet>
-            <GhostButton href="#work">See the work</GhostButton>
+            <GhostButton href="#work" data-snow>See the work</GhostButton>
           </motion.div>
         </div>
 

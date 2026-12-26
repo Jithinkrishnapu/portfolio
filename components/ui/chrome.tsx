@@ -7,7 +7,7 @@
  */
 
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion'
-import { Briefcase, Command, Compass, Home, Mail, Sparkles, User, X, Zap } from 'lucide-react'
+import { Briefcase, Command, Compass, Home, Mail, Snowflake, Sparkles, User, X, Zap } from 'lucide-react'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { navItems, site } from '@/lib/data'
 import { cn } from '@/lib/utils'
@@ -34,7 +34,7 @@ export function useActiveSection(ids: string[]) {
 const ids = navItems.map((n) => n.id)
 
 /* -------------------------------------------------------------------- Navbar */
-export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
+export function Navbar({ onOpenPalette, snow }: { onOpenPalette: () => void; snow: { available: boolean; on: boolean; toggle: () => void } }) {
   const active = useActiveSection(ids)
   const { scrollY } = useScroll()
   const [scrolled, setScrolled] = useState(false)
@@ -48,6 +48,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
       className="fixed inset-x-0 top-4 z-50 flex justify-center px-4"
     >
       <nav
+        data-snow={scrolled ? 'fixed' : undefined}
         className={cn(
           'flex w-full max-w-5xl items-center justify-between gap-4 rounded-full border py-2 pl-5 pr-2 transition-all duration-500',
           scrolled
@@ -93,6 +94,20 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
         </ul>
 
         <div className="flex items-center gap-2">
+          {snow.available && (
+            <button
+              onClick={snow.toggle}
+              aria-label="Snowfall"
+              aria-pressed={snow.on}
+              title={snow.on ? 'Stop the snow' : 'Let it snow'}
+              className={cn(
+                'grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] transition-colors hover:border-white/20 hover:text-white',
+                snow.on ? 'text-white' : 'text-mist-dim',
+              )}
+            >
+              <Snowflake className="h-4 w-4" />
+            </button>
+          )}
           <button
             onClick={onOpenPalette}
             className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-mist-muted transition-colors hover:border-white/20 hover:text-white sm:flex"
@@ -127,6 +142,7 @@ export function Dock() {
   const mouseX = useMotionValue(Infinity)
   return (
     <motion.div
+      data-snow="fixed"
       // Centred here, not with a class: framer-motion's transform overrides Tailwind's.
       initial={{ x: '-50%', y: 80, opacity: 0 }}
       animate={{ x: '-50%', y: 0, opacity: 1 }}
@@ -351,6 +367,7 @@ export function AskAI({ open, setOpen }: { open: boolean; setOpen: (v: boolean) 
       </AnimatePresence>
 
       <motion.button
+        data-snow="fixed"
         initial={{ opacity: 0, scale: 0.6 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 2, type: 'spring', stiffness: 260, damping: 18 }}
